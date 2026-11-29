@@ -25,7 +25,7 @@ public class DamagedInspectionLamp : Interactable
 
         if (!journal.HasInformation(RequiredID))
         {
-            DialogueManager.Instance.ShowDialogue(
+            DialogueManager.Instance.ShowObjectInteraction(
                 "Drainage Assembly",
                 "The drainage channel is clogged with " +
                 "old debris. Something metallic is " +
@@ -98,7 +98,7 @@ public class DamagedInspectionLamp : Interactable
                 null));
         }
 
-        DialogueManager.Instance.ShowDialogue(
+        DialogueManager.Instance.ShowObjectInteraction(
             "Damaged Inspection Lamp",
             "An old inspection lamp is trapped " +
             "inside the drainage assembly.",

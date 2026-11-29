@@ -23,6 +23,19 @@ public class Interactable : MonoBehaviour
         CalebTurner,
         MichaelDwyer,
     }
+    public enum InteractionCursorType
+    {
+        Object,
+        Dialogue,
+        Transition
+    }
+
+    [Header("Cursor Feedback")]
+    [SerializeField]
+    private InteractionCursorType cursorType =
+        InteractionCursorType.Object;
+
+    public InteractionCursorType CursorType => cursorType;
 
     [Header("General")]
     [SerializeField] private string interactionName = "Resident";

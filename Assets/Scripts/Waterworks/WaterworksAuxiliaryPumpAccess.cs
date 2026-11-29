@@ -235,7 +235,7 @@ public class WaterworksAuxiliaryPumpAccess : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             "Auxiliary Pump Access",
             passageExposed
                 ? "The equipment rack is clear of the opening. " +

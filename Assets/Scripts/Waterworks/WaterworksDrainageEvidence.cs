@@ -61,7 +61,7 @@ public class WaterworksDrainageEvidence : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             "Drainage Channel",
             alreadyRecorded
                 ? "You've already examined the material beneath the grate."

@@ -99,7 +99,7 @@ public class WaterworksServiceBarrier : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             "Sealed Service Barrier",
             canInspectOriginalAccess
                 ? "Caleb's recollection suggests the entrance once looked different. You examine the barrier for signs of the original access."

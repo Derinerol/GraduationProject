@@ -134,7 +134,7 @@ public class WaterworksFloorRecess : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             "Disturbed Floor Area",
             recessOpened
                 ? "An old utility recess is exposed beneath the floor."

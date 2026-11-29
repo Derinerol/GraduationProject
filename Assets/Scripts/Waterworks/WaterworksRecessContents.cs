@@ -122,7 +122,7 @@ public class WaterworksRecessContents : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             "Floor Recess Contents",
             !recessOpen
                 ? "The recess remains concealed."

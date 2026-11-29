@@ -46,7 +46,7 @@ public class MunicipalRecordsArchive : Interactable
 
             if (dialogue != null)
             {
-                dialogue.ShowDialogue(
+                dialogue.ShowObjectInteraction(
                     archiveTitle,
                     accessDeniedMessage,
                     new List<DialogueChoice>

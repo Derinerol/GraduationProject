@@ -78,7 +78,7 @@ public class WaterworksEquipmentTag : Interactable
             ));
         }
 
-        DialogueManager.Instance.ShowDialogue(
+        DialogueManager.Instance.ShowObjectInteraction(
             "Corroded Equipment Tag",
             "A small metal object is lodged " +
             "beside the drainage channel.",

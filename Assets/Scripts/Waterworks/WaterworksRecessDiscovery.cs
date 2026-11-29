@@ -120,7 +120,7 @@ public class WaterworksRecessDiscovery : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             "Deeper Service Cavity",
             remainsDiscovered
                 ? "The discovery needs independent examination."

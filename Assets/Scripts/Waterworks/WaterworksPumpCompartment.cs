@@ -145,7 +145,7 @@ public class WaterworksPumpCompartment : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             "Old Pump Equipment",
             hasEnvelope
                 ? "The maintenance compartment has been examined."

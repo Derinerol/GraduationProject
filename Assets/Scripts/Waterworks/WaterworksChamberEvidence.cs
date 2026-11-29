@@ -134,7 +134,7 @@ public class WaterworksChamberEvidence : Interactable
             ));
         }
 
-        dialogue.ShowDialogue(
+        dialogue.ShowObjectInteraction(
             evidenceType == EvidenceType.DisturbedFloor
                 ? "Chamber Floor"
                 : evidenceType == EvidenceType.MaintenanceCabinet
