@@ -50,6 +50,12 @@ public class CaseResolutionManager : MonoBehaviour
         OnCaseResolved?.Invoke();
     }
 
+    public void ResetResolutionAnnouncement()
+    {
+        // A loaded resolved case is handled by the destination notification Start().
+        resolutionAnnounced = IsCaseResolved;
+    }
+
     private void OnDestroy()
     {
         if (Instance == this)

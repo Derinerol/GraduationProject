@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5688259865131275250
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8714033228677913655}
+  - component: {fileID: 4388082605762085068}
+  m_Layer: 0
+  m_Name: Journalmanager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8714033228677913655
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5688259865131275250}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4388082605762085068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5688259865131275250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cb88c33ac7b12447b79c6fd74f0c647, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JournalManager
+  journalPanel: {fileID: 0}
+  journalEntriesText: {fileID: 0}
+  closeButton: {fileID: 0}
+  entryList: {fileID: 0}
+  entryButtonPrefab: {fileID: 8510403111830143084, guid: 5f4b0cffd74292b43af0a0cb6a51660a, type: 3}
+  noteScrollRect: {fileID: 0}
+  discoveryNotificationPanel: {fileID: 0}
+  discoveryNotificationText: {fileID: 0}
+  notificationDuration: 3
+  connectButton: {fileID: 0}
+  connectionStatusText: {fileID: 0}
+  selectionSlot1Text: {fileID: 0}
+  selectionSlot2Text: {fileID: 0}
+  clearSelectionButton: {fileID: 0}
+  selectedEntryColor: {r: 0.39, g: 0.47, b: 0.52, a: 1}
+  hypothesisDefinitions:
+  - hypothesisID: unresolved_waterworks_work
+    informationEntryID: hypothesis_unresolved_waterworks_work
+    title: Unresolved Waterworks Work
+    description: The anonymous package contains two incomplete records concerning the waterworks. Bell Municipal Services appears connected to the paperwork, but the purpose of the work remains unclear.
+    requiredInformationID1: maintenance_record_copy
+    requiredInformationID2: work_order_fragment
+  - hypothesisID: unverified_departure
+    informationEntryID: hypothesis_unverified_departure
+    title: An Unverified Departure
+    description: Evelyn accepted the departure explanation without witnessing it, and the Gazette's follow-up cited no witness to Daniel leaving. The published account appears to lack independent confirmation.
+    requiredInformationID1: evelyn_accepted_account
+    requiredInformationID2: gazette_followup_report
+  - hypothesisID: unresolved_pump_return
+    informationEntryID: hypothesis_unresolved_pump_return
+    title: Unresolved Pump Return
+    description: Caleb's log lacks a pump return entry. A possibly related Bell pump remains in his workshop.
+    requiredInformationID1: caleb_equipment_log
+    requiredInformationID2: caleb_stored_equipment
+  - hypothesisID: unverified_lower_access_maintenance
+    informationEntryID: hypothesis_unverified_lower_access_maintenance
+    title: Unverified Lower Access Maintenance
+    description: WW-91-184 is marked at the lower access, but the municipal ledger does not confirm completion.
+    requiredInformationID1: municipal_status_ledger
+    requiredInformationID2: waterworks_inspection_marks
+  - hypothesisID: changed_service_access
+    informationEntryID: hypothesis_changed_service_access
+    title: Changed Service Access
+    description: Caleb remembers a gate where a solid barrier now blocks the lower passage.
+    requiredInformationID1: waterworks_service_barrier
+    requiredInformationID2: caleb_barrier_recollection
+  - hypothesisID: unverified_access_alteration
+    informationEntryID: hypothesis_unverified_access_alteration
+    title: Unverified Access Alteration
+    description: The alteration register may document the changed access, but its authorization and completion are unclear.
+    requiredInformationID1: municipal_facilities_alteration_register
+    requiredInformationID2: caleb_barrier_recollection
+  - hypothesisID: unconfirmed_oct17_visit
+    informationEntryID: hypothesis_unconfirmed_oct17_visit
+    title: Unconfirmed October 17 Visit
+    description: Bell's log lists an October 17 site check, but he will not confirm attending that day.
+    requiredInformationID1: bell_supplementary_access_log
+    requiredInformationID2: frank_oct17_site_visit
+  - hypothesisID: sealed_inspection_chamber
+    informationEntryID: hypothesis_sealed_inspection_chamber
+    title: The Sealed Inspection Chamber
+    description: The barrier blocks the original entrance to Inspection Chamber L-02.
+    requiredInformationID1: municipal_waterworks_archived_floor_plan
+    requiredInformationID2: waterworks_original_access_mechanism
+  - hypothesisID: possible_oct17_attendance
+    informationEntryID: hypothesis_possible_oct17_attendance
+    title: Possible October 17 Attendance
+    description: A gatekeeper's entry places someone recorded as F. Bell at the waterworks at 6:40 PM on October 17.
+    requiredInformationID1: hypothesis_unconfirmed_oct17_visit
+    requiredInformationID2: waterworks_gatekeeper_register
+  - hypothesisID: possible_secondary_chamber_access
+    informationEntryID: hypothesis_possible_secondary_chamber_access
+    title: Possible Secondary Chamber Access
+    description: An opening near the auxiliary pump may provide another route into L-02.
+    requiredInformationID1: hypothesis_sealed_inspection_chamber
+    requiredInformationID2: waterworks_auxiliary_pump_connection
+  - hypothesisID: oct17_lower_service_access
+    informationEntryID: hypothesis_oct17_lower_service_access
+    title: October 17 Lower Service Access
+    description: An October 17 access request coincides with Bell's recorded arrival at the waterworks.
+    requiredInformationID1: chamber_concealed_access_note
+    requiredInformationID2: waterworks_gatekeeper_register
+  - hypothesisID: possible_daniel_metal_tag
+    informationEntryID: hypothesis_possible_daniel_metal_tag
+    title: Possible Connection to Daniel's Investigation
+    description: The object in L-02 may resemble the numbered tag Evelyn remembers Daniel carrying.
+    requiredInformationID1: chamber_recess_personal_effect
+    requiredInformationID2: evelyn_daniel_metal_tag
+  - hypothesisID: deliberate_chamber_concealment
+    informationEntryID: hypothesis_deliberate_chamber_concealment
+    title: Possible Deliberate Concealment
+    description: Daniel's remains were found behind an altered access barrier, suggesting possible deliberate concealment.
+    requiredInformationID1: waterworks_preliminary_examination_report
+    requiredInformationID2: hypothesis_unverified_access_alteration
+  - hypothesisID: original_investigation_gap
+    informationEntryID: hypothesis_original_investigation_gap
+    title: Gap in the Original Investigation
+    description: The original missing-person investigation did not locate Daniel's remains at the waterworks.
+    requiredInformationID1: daniel_original_police_report
+    requiredInformationID2: waterworks_preliminary_examination_report
+  - hypothesisID: dwyer_unrecorded_waterworks_lead
+    informationEntryID: hypothesis_dwyer_unrecorded_waterworks_lead
+    title: Possible Unrecorded Waterworks Lead
+    description: Evelyn recalls telling Dwyer about Daniel's waterworks concerns, but the surviving report omits them.
+    requiredInformationID1: daniel_original_police_report
+    requiredInformationID2: evelyn_dwyer_investigation_recollection
+  - hypothesisID: bell_dwyer_oct17_overlap
+    informationEntryID: hypothesis_bell_dwyer_oct17_overlap
+    title: Bell and Dwyer at the Waterworks
+    description: Bell was recorded arriving at 6:40 PM; Dwyer was dispatched to the waterworks at 7:05 PM.
+    requiredInformationID1: waterworks_gatekeeper_register
+    requiredInformationID2: dwyer_oct17_activity_log
+  - hypothesisID: dwyer_lower_access_dispatch
+    informationEntryID: hypothesis_dwyer_lower_access_dispatch
+    title: Dwyer's Lower-Access Dispatch
+    description: Dwyer's October 17 dispatch specifically concerned the lower service area.
+    requiredInformationID1: dwyer_oct17_activity_log
+    requiredInformationID2: dwyer_oct17_dispatch_slip
+  - hypothesisID: dwyer_missing_equipment_connection
+    informationEntryID: hypothesis_dwyer_missing_equipment_connection
+    title: Dwyer's Missing Equipment
+    description: A GSD-marked tag in L-02 may belong to the inspection lamp assigned to Dwyer.
+    requiredInformationID1: chamber_equipment_tag_marking
+    requiredInformationID2: dwyer_equipment_assignment_register
+  - hypothesisID: concealed_barrier_purpose
+    informationEntryID: hypothesis_concealed_barrier_purpose
+    title: The Barrier's Concealed Purpose
+    description: Bell's original order omitted chamber inspection, while the municipal register concealed that restriction.
+    requiredInformationID1: bell_original_barrier_work_order
+    requiredInformationID2: municipal_facilities_alteration_register
+  - hypothesisID: daniel_possible_platform_fall
+    informationEntryID: hypothesis_daniel_possible_platform_fall
+    title: Daniel's Possible Fall
+    description: Daniel's injuries are consistent with a fall from the damaged maintenance platform.
+    requiredInformationID1: daniel_skeletal_trauma_assessment
+    requiredInformationID2: chamber_damaged_platform_railing
+  - hypothesisID: billed_work_unverified
+    informationEntryID: hypothesis_billed_work_unverified
+    title: Unverified Billed Work
+    description: Bell billed the town for WW-91-184, but the municipal ledger does not confirm the work was completed.
+    requiredInformationID1: municipal_status_ledger
+    requiredInformationID2: bell_billing_copy

@@ -592,7 +592,16 @@ public class JournalManager : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current == null)
+        if (SaveGameManager.IsLoading || Keyboard.current == null)
+            return;
+
+        if (PauseMenuController.Instance != null &&
+    PauseMenuController.Instance.IsPaused)
+        {
+            return;
+        }
+
+        if (FinalReportUI.Instance != null && FinalReportUI.Instance.IsOpen)
             return;
 
         if (EventSystem.current != null)
@@ -759,7 +768,7 @@ public class JournalManager : MonoBehaviour
             if (pair.Value == null) continue;
             bool selected = selectedInformationIDs.Contains(pair.Key);
             ColorBlock colors = pair.Value.colors;
-             colors.normalColor = selected ? selectedEntryColor : Color.white;
+            colors.normalColor = selected ? selectedEntryColor : Color.white;
             colors.selectedColor = colors.normalColor;
             pair.Value.colors = colors;
         }
@@ -778,5 +787,155 @@ public class JournalManager : MonoBehaviour
     {
         if (connectionStatusText != null)
             connectionStatusText.text = message;
+    }
+
+    // Save-system API. Restore before loading a fresh gameplay scene.
+    public List<JournalEntrySaveData> ExportEntries()
+    {
+        var result = new List<JournalEntrySaveData>(entries.Count);
+        foreach (JournalEntry entry in entries)
+        {
+            result.Add(new JournalEntrySaveData
+            {
+                id = entry.ID,
+                title = entry.Title,
+                description = entry.Description,
+                type = entry.Type,
+                source = entry.Source
+            });
+        }
+        return result;
+    }
+
+    public List<string> ExportFormedHypotheses()
+    {
+        var result = new List<string>(formedHypothesisIDs);
+        result.Sort(System.StringComparer.Ordinal);
+        return result;
+    }
+
+    public bool ValidateSavedJournal(
+        IEnumerable<JournalEntrySaveData> savedEntries,
+        IEnumerable<string> savedHypotheses,
+        out string error)
+    {
+        error = null;
+        if (savedEntries == null || savedHypotheses == null)
+        {
+            error = "Missing journal save data.";
+            return false;
+        }
+
+        var ids = new HashSet<string>();
+        foreach (JournalEntrySaveData entry in savedEntries)
+        {
+            if (entry == null || string.IsNullOrWhiteSpace(entry.id) ||
+                !ids.Add(entry.id))
+            {
+                error = "Invalid or duplicate journal entry ID.";
+                return false;
+            }
+        }
+
+        var hypotheses = new HashSet<string>();
+        foreach (string id in savedHypotheses)
+        {
+            if (string.IsNullOrWhiteSpace(id) || !hypotheses.Add(id))
+            {
+                error = "Invalid or duplicate hypothesis ID.";
+                return false;
+            }
+
+            HypothesisDefinition definition = hypothesisDefinitions.Find(
+                h => h != null && h.hypothesisID == id);
+
+            if (definition == null ||
+                !ids.Contains(definition.informationEntryID) ||
+                !ids.Contains(definition.requiredInformationID1) ||
+                !ids.Contains(definition.requiredInformationID2))
+            {
+                error = "Missing hypothesis definition or supporting entries: " + id;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public bool RestoreJournal(
+        List<JournalEntrySaveData> savedEntries,
+        List<string> savedHypotheses,
+        out string error)
+    {
+        if (!ValidateSavedJournal(savedEntries, savedHypotheses, out error))
+            return false;
+
+        // Build replacement data before touching the current investigation.
+        var restored = new List<JournalEntry>(savedEntries.Count);
+        foreach (JournalEntrySaveData entry in savedEntries)
+        {
+            restored.Add(new JournalEntry(entry.id, entry.title,
+                entry.description, entry.type, entry.source));
+        }
+
+        CloseJournal();
+        if (notificationCoroutine != null)
+            StopCoroutine(notificationCoroutine);
+        notificationCoroutine = null;
+        if (noteScrollResetCoroutine != null)
+            StopCoroutine(noteScrollResetCoroutine);
+        noteScrollResetCoroutine = null;
+
+        if (discoveryNotificationPanel != null)
+            discoveryNotificationPanel.SetActive(false);
+        else if (discoveryNotificationText != null)
+            discoveryNotificationText.gameObject.SetActive(false);
+
+        entries.Clear();
+        discoveredIDs.Clear();
+        formedHypothesisIDs.Clear();
+        foreach (JournalEntry entry in restored)
+        {
+            entries.Add(entry);
+            discoveredIDs.Add(entry.ID);
+        }
+        formedHypothesisIDs.UnionWith(savedHypotheses);
+
+        selectedInformationIDs.Clear();
+        SelectedInformationID = null;
+        Notebook.spread = 0;
+        Notebook.informationID = null;
+        Notebook.hypothesisID = null;
+        Notebook.informationSearch = "";
+        Notebook.hypothesisSearch = "";
+        Notebook.typeIndex = 0;
+        Notebook.sortIndex = 0;
+        Notebook.informationScroll = 1f;
+        Notebook.hypothesisScroll = 1f;
+        System.Array.Clear(Notebook.slots, 0, Notebook.slots.Length);
+
+        if (journalEntriesText != null)
+        {
+            journalEntriesText.text = "";
+            journalEntriesText.gameObject.SetActive(false);
+        }
+        SetConnectionStatus("");
+        UpdateJournalUI();
+        RefreshSelectionUI();
+
+        // Do not call AddEntry: restoration is not a new discovery.
+        // The destination scene's JournalUIController rebuilds its UI.
+        return true;
+    }
+
+    public void ClearInvestigationJournal()
+    {
+        RestoreJournal(new List<JournalEntrySaveData>(),
+            new List<string>(), out _);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }

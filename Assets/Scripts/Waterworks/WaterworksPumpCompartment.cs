@@ -20,8 +20,6 @@ public class WaterworksPumpCompartment : Interactable
     [SerializeField] private GameObject attachedCover;
     [SerializeField] private GameObject removedCover;
 
-    private static bool coverInspected;
-    private static bool fastenerReleased;
 
     private void Start()
     {
@@ -81,23 +79,23 @@ public class WaterworksPumpCompartment : Interactable
 
         if (canOpen && !hasEnvelope)
         {
-            if (!coverInspected)
+            if (!InvestigationState.HasFlag(InvestigationState.PumpCoverInspected))
             {
                 choices.Add(new DialogueChoice(
                     "Inspect the cover's retaining mechanism",
                     "Most fasteners are loose or missing. " +
                     "One retaining fastener still holds the " +
                     "cover in place.",
-                    () => coverInspected = true
+                    () => InvestigationState.SetFlag(InvestigationState.PumpCoverInspected)
                 ));
             }
-            else if (!fastenerReleased)
+            else if (!InvestigationState.HasFlag(InvestigationState.PumpFastenerReleased))
             {
                 choices.Add(new DialogueChoice(
                     "Release the remaining fastener",
                     "The fastener turns with some resistance. " +
                     "The maintenance cover is now free.",
-                    () => fastenerReleased = true
+                    () => InvestigationState.SetFlag(InvestigationState.PumpFastenerReleased)
                 ));
             }
             else

@@ -21,10 +21,18 @@ public class GameplayHUD : MonoBehaviour
             journalButton.onClick.AddListener(OpenJournal);
 
         if (pauseButton != null)
-            pauseButton.interactable = false;
+        {
+            pauseButton.interactable = true;
+            pauseButton.onClick.AddListener(OpenPauseMenu);
+        }
     }
 
     private void LateUpdate()
+    {
+        SetHUDVisible(!IsGameplayUIOpen());
+    }
+
+    private bool IsGameplayUIOpen()
     {
         bool journalOpen =
             JournalManager.Instance != null &&
@@ -34,30 +42,47 @@ public class GameplayHUD : MonoBehaviour
             DialogueManager.Instance != null &&
             DialogueManager.Instance.IsDialogueOpen();
 
-        bool modalOpen = IsAdditionalModalOpen();
+        bool pauseOpen =
+            PauseMenuController.Instance != null &&
+            PauseMenuController.Instance.IsPaused;
 
-        SetHUDVisible(
-            !journalOpen &&
-            !dialogueOpen &&
-            !modalOpen
-        );
+        bool newspaperOpen =
+            NewspaperReaderUI.Instance != null &&
+            NewspaperReaderUI.Instance.IsOpen;
+
+        bool municipalReaderOpen =
+            MunicipalDocumentReaderUI.Instance != null &&
+            MunicipalDocumentReaderUI.Instance.IsOpen;
+
+        bool municipalArchiveOpen =
+            MunicipalArchiveUI.Instance != null &&
+            MunicipalArchiveUI.Instance.IsOpen;
+
+        return journalOpen ||
+               dialogueOpen ||
+               pauseOpen ||
+               newspaperOpen ||
+               municipalReaderOpen ||
+               municipalArchiveOpen ||
+               IsAdditionalModalOpen();
     }
 
     public void OpenJournal()
     {
-        if (JournalManager.Instance == null)
+        if (IsGameplayUIOpen())
             return;
 
-        if (DialogueManager.Instance != null &&
-            DialogueManager.Instance.IsDialogueOpen())
-        {
-            return;
-        }
+        if (JournalManager.Instance != null)
+            JournalManager.Instance.OpenJournal();
+    }
 
-        if (IsAdditionalModalOpen())
+    public void OpenPauseMenu()
+    {
+        if (IsGameplayUIOpen())
             return;
 
-        JournalManager.Instance.OpenJournal();
+        if (PauseMenuController.Instance != null)
+            PauseMenuController.Instance.PauseGame();
     }
 
     private bool IsAdditionalModalOpen()
@@ -88,5 +113,8 @@ public class GameplayHUD : MonoBehaviour
     {
         if (journalButton != null)
             journalButton.onClick.RemoveListener(OpenJournal);
+
+        if (pauseButton != null)
+            pauseButton.onClick.RemoveListener(OpenPauseMenu);
     }
 }

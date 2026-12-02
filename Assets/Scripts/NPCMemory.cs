@@ -120,4 +120,78 @@ public class NPCMemory : MonoBehaviour
     {
         return !string.IsNullOrWhiteSpace(id) && collection != null && collection.Add(id);
     }
+
+    // Save-system API. Restore before loading the destination scene.
+    public static List<NPCMemorySaveData> ExportMemories()
+    {
+        var result = new List<NPCMemorySaveData>();
+        foreach (var pair in savedMemories)
+        {
+            var data = new NPCMemorySaveData
+            {
+                npcID = pair.Key,
+                knownInformationIDs = new List<string>(pair.Value.KnownInformation),
+                rememberedEventIDs = new List<string>(pair.Value.RememberedEvents),
+                askedQuestionIDs = new List<string>(pair.Value.AskedQuestions)
+            };
+            data.knownInformationIDs.Sort(System.StringComparer.Ordinal);
+            data.rememberedEventIDs.Sort(System.StringComparer.Ordinal);
+            data.askedQuestionIDs.Sort(System.StringComparer.Ordinal);
+            result.Add(data);
+        }
+        result.Sort((a, b) => System.StringComparer.Ordinal.Compare(a.npcID, b.npcID));
+        return result;
+    }
+
+    public static bool ValidateSavedMemories(
+        IEnumerable<NPCMemorySaveData> memories, out string error)
+    {
+        error = null;
+        if (memories == null)
+        {
+            error = "Missing NPC memory save data.";
+            return false;
+        }
+        var ids = new HashSet<string>();
+        foreach (NPCMemorySaveData data in memories)
+        {
+            if (data == null || string.IsNullOrWhiteSpace(data.npcID) ||
+                !ids.Add(data.npcID) || data.knownInformationIDs == null ||
+                data.rememberedEventIDs == null || data.askedQuestionIDs == null)
+            {
+                error = "Invalid or duplicate NPC memory record.";
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static bool RestoreMemories(
+        List<NPCMemorySaveData> memories, out string error)
+    {
+        if (!ValidateSavedMemories(memories, out error))
+            return false;
+
+        var restored = new Dictionary<string, MemoryState>();
+        foreach (NPCMemorySaveData data in memories)
+        {
+            var state = new MemoryState();
+            foreach (string id in data.knownInformationIDs)
+                AddID(state.KnownInformation, id);
+            foreach (string id in data.rememberedEventIDs)
+                AddID(state.RememberedEvents, id);
+            foreach (string id in data.askedQuestionIDs)
+                AddID(state.AskedQuestions, id);
+            restored.Add(data.npcID, state);
+        }
+        savedMemories.Clear();
+        foreach (var pair in restored)
+            savedMemories.Add(pair.Key, pair.Value);
+        return true;
+    }
+
+    public static void ClearMemories()
+    {
+        savedMemories.Clear();
+    }
 }

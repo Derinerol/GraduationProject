@@ -20,8 +20,6 @@ public class WaterworksFloorRecess : Interactable
     [SerializeField] private GameObject closedCover;
     [SerializeField] private GameObject openRecess;
 
-    private static bool edgesInspected;
-    private static bool retainingPointsInspected;
 
     private void Start()
     {
@@ -67,7 +65,7 @@ public class WaterworksFloorRecess : Interactable
 
         if (canInvestigate && !recessOpened)
         {
-            if (!edgesInspected)
+            if (!InvestigationState.HasFlag(InvestigationState.FloorEdgesInspected))
             {
                 choices.Add(new DialogueChoice(
                     "Examine the edges of the disturbed area",
@@ -75,17 +73,17 @@ public class WaterworksFloorRecess : Interactable
                     "around a rectangular section of the floor. " +
                     "It appears to be a fitted cover rather " +
                     "than a patch of poured concrete.",
-                    () => edgesInspected = true
+                    () => InvestigationState.SetFlag(InvestigationState.FloorEdgesInspected)
                 ));
             }
-            else if (!retainingPointsInspected)
+            else if (!InvestigationState.HasFlag(InvestigationState.FloorRetainingPointsInspected))
             {
                 choices.Add(new DialogueChoice(
                     "Inspect the cover's retaining points",
                     "Two recessed lifting points are visible " +
                     "near the edge. The cover appears to be " +
                     "a removable inspection panel.",
-                    () => retainingPointsInspected = true
+                    () => InvestigationState.SetFlag(InvestigationState.FloorRetainingPointsInspected)
                 ));
             }
             else

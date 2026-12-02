@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class ClickToMove : MonoBehaviour
@@ -24,16 +25,23 @@ public class ClickToMove : MonoBehaviour
     {
         // Block movement and pending interactions
         // whenever a gameplay UI is open.
-        if (IsAnyUIOpen())
+        if (SaveGameManager.IsLoading || IsAnyUIOpen())
         {
             StopMovement();
             return;
         }
 
         if (Mouse.current != null &&
-            Mouse.current.leftButton.wasPressedThisFrame)
+    Mouse.current.leftButton.wasPressedThisFrame)
         {
-            HandleClick();
+            bool pointerOverUI =
+                EventSystem.current != null &&
+                EventSystem.current.IsPointerOverGameObject();
+
+            if (!pointerOverUI)
+            {
+                HandleClick();
+            }
         }
 
         CheckInteractionDistance();
@@ -61,11 +69,21 @@ public class ClickToMove : MonoBehaviour
             MunicipalArchiveUI.Instance != null &&
             MunicipalArchiveUI.Instance.IsOpen;
 
+        bool pauseMenuOpen =
+    PauseMenuController.Instance != null &&
+    PauseMenuController.Instance.IsPaused;
+
+        bool finalReportOpen =
+    FinalReportUI.Instance != null &&
+    FinalReportUI.Instance.IsOpen;
+
         return dialogueOpen ||
-               journalOpen ||
-               newspaperOpen ||
-               municipalReaderOpen ||
-               municipalArchiveOpen;
+       journalOpen ||
+       newspaperOpen ||
+       municipalReaderOpen ||
+       municipalArchiveOpen ||
+       pauseMenuOpen ||
+       finalReportOpen;
     }
 
     private void StopMovement()

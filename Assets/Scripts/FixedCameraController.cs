@@ -21,6 +21,8 @@ public class FixedCameraController : MonoBehaviour
 
     private int activeView = 0;
 
+    public int ActiveViewIndex => activeView;
+
     private void Start()
     {
         if (gameplayCamera == null)
@@ -76,6 +78,17 @@ public class FixedCameraController : MonoBehaviour
             return;
 
         activeView = index;
+    }
+
+    public bool TryRestoreSavedView(int index)
+    {
+        if (gameplayCamera == null || views == null ||
+            index < 0 || index >= views.Length ||
+            views[index] == null || views[index].cameraPoint == null)
+            return false;
+
+        SetViewImmediate(index);
+        return true;
     }
 
     public void SetViewImmediate(int index)

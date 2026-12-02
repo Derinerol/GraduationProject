@@ -20,8 +20,6 @@ public class WaterworksRecessDiscovery : Interactable
     [SerializeField] private GameObject concealedCavity;
     [SerializeField] private GameObject exposedCavity;
 
-    private static bool boundaryInspected;
-    private static bool cavityInspected;
 
     private void Start()
     {
@@ -64,24 +62,24 @@ public class WaterworksRecessDiscovery : Interactable
         }
         else if (!remainsDiscovered)
         {
-            if (!boundaryInspected)
+            if (!InvestigationState.HasFlag(InvestigationState.RecessBoundaryInspected))
             {
                 choices.Add(new DialogueChoice(
                     "Examine the rear boundary",
                     "The concrete edge doesn't meet the floor " +
                     "beneath it. A narrow gap extends farther " +
                     "back into the old service infrastructure.",
-                    () => boundaryInspected = true
+                    () => InvestigationState.SetFlag(InvestigationState.RecessBoundaryInspected)
                 ));
             }
-            else if (!cavityInspected)
+            else if (!InvestigationState.HasFlag(InvestigationState.RecessCavityInspected))
             {
                 choices.Add(new DialogueChoice(
                     "Look into the deeper cavity",
                     "Beyond the sediment is a narrow service " +
                     "void. Something pale and irregular is " +
                     "partially visible among the debris.",
-                    () => cavityInspected = true
+                    () => InvestigationState.SetFlag(InvestigationState.RecessCavityInspected)
                 ));
             }
             else

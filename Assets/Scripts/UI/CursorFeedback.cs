@@ -52,6 +52,10 @@ public class CursorFeedback : MonoBehaviour
             JournalManager.Instance != null &&
             JournalManager.Instance.IsJournalOpen();
 
+        bool pauseOpen =
+    PauseMenuController.Instance != null &&
+    PauseMenuController.Instance.IsPaused;
+
         if (dialogueOpen || journalOpen)
         {
             ShowDefaultCursor();
