@@ -49,6 +49,10 @@ public class ClickToMove : MonoBehaviour
 
     private bool IsAnyUIOpen()
     {
+
+        bool openingSequenceOpen =
+    OpeningSequenceController.IsPlaying;
+
         bool dialogueOpen =
             DialogueManager.Instance != null &&
             DialogueManager.Instance.IsDialogueOpen();
@@ -77,7 +81,8 @@ public class ClickToMove : MonoBehaviour
     FinalReportUI.Instance != null &&
     FinalReportUI.Instance.IsOpen;
 
-        return dialogueOpen ||
+        return openingSequenceOpen ||
+       dialogueOpen ||
        journalOpen ||
        newspaperOpen ||
        municipalReaderOpen ||

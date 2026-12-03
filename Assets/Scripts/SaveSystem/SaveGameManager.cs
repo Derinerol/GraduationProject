@@ -322,9 +322,21 @@ public class SaveGameManager : MonoBehaviour
         foreach (CaseResolutionNotification notification in UnityEngine.Object.FindObjectsByType<CaseResolutionNotification>(FindObjectsSortMode.None))
             notification.StopAllCoroutines();
 
-        // Restore an empty investigation without emitting discovery events.
+        // Seed the new investigation without emitting discovery events.
         if (!JournalManager.Instance.RestoreJournal(
-            new System.Collections.Generic.List<JournalEntrySaveData>(),
+            new System.Collections.Generic.List<JournalEntrySaveData>
+            {
+                new JournalEntrySaveData
+                {
+                    id = "daniel_mercer_missing_person_case",
+                    title = "Daniel Mercer — Missing Person Case",
+                    description = "Daniel Mercer disappeared in Grayford in October 1991. " +
+                        "The original search ended without establishing what happened to him. " +
+                        "In October 1998, an anonymous package brought the case back into question.",
+                    type = "Event",
+                    source = "Case Background"
+                }
+            },
             new System.Collections.Generic.List<string>(), out string error))
         {
             Debug.LogError("New Game failed: " + error);
@@ -342,11 +354,14 @@ public class SaveGameManager : MonoBehaviour
             PauseMenuController.Instance.ResumeGame();
         Time.timeScale = 0f;
 
+        OpeningSequenceController.RequestOpening();
+
         AsyncOperation operation = null;
         try { operation = SceneManager.LoadSceneAsync(newGameSceneName, LoadSceneMode.Single); }
         catch (Exception ex) { Debug.LogError("Could not start New Game scene load: " + ex.Message); }
         if (operation == null)
         {
+            OpeningSequenceController.CancelOpeningRequest();
             Time.timeScale = 1f;
             loading = false;
             Debug.LogError("New Game scene load failed. Investigation data was already cleared.");
@@ -355,6 +370,17 @@ public class SaveGameManager : MonoBehaviour
         yield return operation;
         // Let destination Start methods initialize the authored starting state.
         yield return null;
+
+        if (OpeningSequenceController.IsOpeningPending)
+        {
+            Debug.LogWarning("Opening sequence did not initialize. Check OpeningSequenceRoot in the Motel scene.");
+            OpeningSequenceController.CancelOpeningRequest();
+        }
+
+        // Keep the existing loading/input lock active throughout the opening.
+        // The opening uses unscaled time, so it can run while gameplay is frozen.
+        while (OpeningSequenceController.IsPlaying)
+            yield return null;
 
         gameplaySceneActive = FindInActiveScene<ClickToMove>() != null;
         Time.timeScale = 1f;
